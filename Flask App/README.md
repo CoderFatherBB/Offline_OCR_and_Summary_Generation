@@ -1,26 +1,8 @@
-# Flask App
+# Flask app
 
-Part of [`Offline_OCR_and_Summary_Generation`](https://github.com/CoderFatherBB/Offline_OCR_and_Summary_Generation) at `Flask App`.
+Follow the [root quickstart](../README.md#try-it-locally) for the dependency setup, model download, synthetic demo, and test command.
 
-## About
-
-`Flask App` contains training notebooks, scripts, outputs, or supporting files for this project area.
-
-## Contents
-
-- `.idea/`: subfolder.
-- `static/`: subfolder.
-- `templates/`: subfolder.
-- `app.py`: Python script.
-- `eng.traineddata`: project file.
-
-## Use
-
-Run the relevant Python script from this folder after checking any required inputs, datasets, or environment variables.
-
-## Author
-
-**Bhavin Baldota**
-
-- LinkedIn: [Bhavin Baldota](https://www.linkedin.com/in/bhavin-baldota-103553234/)
-- GitHub: [@CoderFatherBB](https://github.com/CoderFatherBB)
+- `app.py`: local Flask server with document extraction and summarization endpoints.
+- `prefetch_models.py`: one-time download of the FLAN-T5 Small tokenizer and model.
+- `templates/index.html`, `static/styles.css`, and `static/script.js`: UI, served without CDN dependencies.
+- `test_app.py`: extraction, validation, and UI smoke tests.

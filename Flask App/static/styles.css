@@ -1,60 +1,39 @@
-body {
-    background-image: url("{{ url_for('static', filename='background.jpg') }}"); /* Set your blue-themed background image */
-    background-size: cover; /* Cover the entire screen */
-    background-repeat: no-repeat; /* Prevent repetition */
-    background-position: center; /* Center the image */
+:root {
+  color-scheme: light;
+  font: 16px/1.6 system-ui, sans-serif;
+  color: #e2e8f0;
+  background: #0f172a;
 }
 
-header {
-    background: rgba(211, 211, 211, 0.7); /* Light gray color with transparency */
-}
+* { box-sizing: border-box; }
 
-footer {
-    background: rgba(211, 211, 211, 0.7); /* Light gray color with transparency */
-}
+body { margin: 0; }
+main { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; padding: 3rem 0 1.5rem; }
+header { margin-bottom: 1.75rem; }
+header p { margin: 0; color: #b6c4db; }
+header .eyebrow { color: #7dd3fc; font-size: .75rem; font-weight: 700; letter-spacing: .16em; }
+h1 { margin: .3rem 0; font-size: clamp(1.9rem, 5vw, 3.2rem); line-height: 1.12; letter-spacing: -.05em; }
+h2 { margin: 0 0 .8rem; color: #0f2a4a; font-size: 1.12rem; }
+section { padding: 1.25rem; border-radius: 1rem; background: #fff; color: #1e293b; }
+.upload { margin-bottom: 1rem; }
+label { display: block; font-weight: 700; margin-bottom: .3rem; }
+input[type=file] { display: block; max-width: 100%; margin: .5rem 0; font: inherit; }
+input[type=file]::file-selector-button { margin-right: .7rem; }
+small { display: block; color: #475569; }
+#status { margin: .6rem 0 0; font-size: .9rem; color: #0b5275; }
+#status.error { color: #9f1239; }
+.workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+textarea, #summary { width: 100%; padding: .7rem .8rem; border-radius: .6rem; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; }
+textarea { display: block; font: inherit; font-size: .95rem; line-height: 1.5; resize: vertical; }
+#extracted { font-family: ui-monospace, monospace; }
+#summary { margin-top: .75rem; min-height: 4.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+button, input[type=file]::file-selector-button { border: 0; border-radius: .5rem; padding: .55rem .85rem; background: #0369a1; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+button { margin-top: .75rem; }
+button:disabled { cursor: not-allowed; background: #475569; }
+:focus-visible { outline: 2px solid #0284c7; outline-offset: 3px; }
+footer { margin-top: 1.2rem; color: #b6c4db; font-size: .85rem; }
 
-.custom-file-upload {
-    border: 2px dashed #393267;
-    display: inline-block;
-    padding: 1rem;
-    cursor: pointer;
-    width: 100%;
-    text-align: center;
-    border-radius: 0.375rem; /* This matches Tailwind's rounded-md */
-    transition: all 0.3s ease;
+@media (max-width: 700px) {
+  main { padding-top: 1.5rem; }
+  .workspace { grid-template-columns: 1fr; }
 }
-
-.custom-file-upload:hover {
-    border-color: #9fafd7;
-    background-color: #e9e7f3;
-}
-
-#file-input {
-    display: none;
-}
-
-/* Additional styles to enhance the look */
-.custom-file-upload svg {
-    width: 2rem;
-    height: 2rem;
-    margin: 0 auto 0.5rem;
-}
-
-#context-box:focus, #output-field:focus {
-    border-color: #FF9F1C;
-    box-shadow: 0 0 0 3px rgba(255, 159, 28, 0.2);
-}
-
-button {
-    color: #fff; /* Ensures the text is white */
-    background-color: #6f88c3; /* Change button background color */
-    transition: all 0.3s ease;
-}
-
-button:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    background-color: #56CCF2; /* Change hover color */
-}
-
-/* Add any additional custom styles here */
